@@ -1,0 +1,45 @@
+{
+  "stage": "thresholds",
+  "configurations": {
+    "t1": [
+      "xgboost",
+      "unsampled",
+      "fs0"
+    ],
+    "t2": [
+      "xgboost",
+      "unsampled",
+      "fs2"
+    ],
+    "t4": [
+      "xgboost",
+      "hybrid",
+      "fs0"
+    ],
+    "t6": [
+      "xgboost",
+      "undersampled",
+      "fs0"
+    ]
+  },
+  "seed": 42,
+  "folds": 5,
+  "inner_folds": 3,
+  "test_size": 0.2,
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "test_evaluated": false,
+  "cost_ratios": [
+    10,
+    50,
+    100
+  ],
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "status": "completed"
+}

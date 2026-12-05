@@ -1,0 +1,42 @@
+{
+  "stage": "feature_stability",
+  "models": [],
+  "configurations": [
+    "fs0",
+    "fs1",
+    "fs2",
+    "fs3",
+    "fs4"
+  ],
+  "cv_seeds": [
+    42,
+    43,
+    44
+  ],
+  "model_seed": 42,
+  "split_seed": 42,
+  "inner_seed": 42,
+  "folds": 5,
+  "inner_folds": 3,
+  "budgets": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    "all"
+  ],
+  "mi_threshold": 0.001,
+  "test_size": 0.2,
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "test_evaluated": false,
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "status": "completed"
+}

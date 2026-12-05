@@ -1,0 +1,50 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Dataset and private research materials
+data/
+datasets/
+creditcard.csv
+notebooks/
+*.ipynb
+
+# Generated experimental results
+results/
+*.joblib
+*.pkl
+*.pickle
+*.lock
+
+# Archives and historical documents
+*.zip
+*.docx
+*.pdf
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

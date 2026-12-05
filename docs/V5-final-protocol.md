@@ -1,0 +1,11 @@
+# Frozen final evaluation protocol
+
+Primary reference: T1 unsampled XGBoost, all features, threshold 0.5. Comparators: T2 MI-threshold XGBoost and T5 top-eight MI KNN. Policies: T1 default, precision_90, cost_50; T2 default, cost_100; T5 max_f1, cost_10. These choices are based on development results, not the reserved test predictions. Do not change them after test evaluation.
+
+Run `python -m scripts.run_final_evaluation prepare`. Five-fold development OOF scores determine thresholds; preprocessing and selection are independently fitted within each fold. Refit each model on all development data. Inspect `results/final_v5/protocol.json` and `frozen_models.json`. The preparation marker records protocol and model manifest hashes. The runner refuses to overwrite an existing preparation directory. Artifacts include KNN training observations: keep all joblib files private and load only trusted artifacts.
+
+Run `python -m scripts.run_final_evaluation evaluate --confirm-frozen` once after review. The runner checks source, environment and artifact hashes and creates an exclusive test-started lock before inference. This is an accidental-rerun safeguard, not tamper-proof security. If evaluation fails after the lock is created, preserve all outputs and investigate without deleting the lock or tuning. No model refitting takes place during evaluation. Infeasible threshold policies are explicitly recorded, not substituted.
+
+Report AP and ROC-AUC per model, classification metrics and confusion counts per policy, PR/ROC curve CSVs, timings, and relative costs at 10, 50, 100 FN:FP. Stratified percentile bootstrap intervals (1000 draws, seed 42) condition on class counts and fitted models. They do not capture training uncertainty, temporal drift, or multiple comparisons. Random retrospective split of a previously studied dataset is not external/prospective validation. No test-based model selection. Prediction timings include preprocessing and feature slicing; fitting timings include full-data preprocessing and selection, but exclude OOF threshold estimation (recorded separately). Costs are hypothetical.
+
+Keep original dataset, historical notebooks, raw model artifacts and any row-level data private. Share aggregate output files for review. Do not publish models trained on the dataset before verifying data rights.

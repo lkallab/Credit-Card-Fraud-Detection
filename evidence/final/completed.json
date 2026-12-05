@@ -1,0 +1,10 @@
+{
+  "test_evaluated": true,
+  "status": "completed",
+  "test_rows": 56746,
+  "fraud": 95,
+  "primary": [
+    "t1",
+    "default"
+  ]
+}
